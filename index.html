@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Official Argument Settlement Unit ⚖️</title>
+    <title>Official Argument Pass & Settlement ⚖️💖</title>
     <style>
         body {
             display: flex;
@@ -11,7 +11,7 @@
             align-items: center;
             min-height: 100vh;
             margin: 0;
-            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%);
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
             font-family: 'Poppins', Arial, sans-serif;
             text-align: center;
             padding: 20px;
@@ -23,7 +23,7 @@
             padding: 30px;
             border-radius: 24px;
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
-            max-width: 400px;
+            max-width: 380px;
             width: 100%;
         }
 
@@ -81,16 +81,37 @@
 
         button:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
         }
 
-        /* Result styling */
-        .result-box {
-            display: none;
+        /* Pass Ticket Box */
+        .pass-box {
+            border: 2px dashed #ff4d6d;
+            background: #fff5f7;
+            padding: 20px;
+            border-radius: 18px;
+            margin-top: 15px;
+        }
+
+        .pass-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #d63384;
+            margin-bottom: 8px;
+        }
+
+        .redeem-btn {
+            background-color: #25D366; /* WhatsApp Green */
+            color: white;
+            margin-top: 15px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
         }
 
         .fine-print {
-            font-size: 12px;
+            font-size: 11px;
             color: #888;
             margin-top: 15px;
             font-style: italic;
@@ -99,46 +120,71 @@
 </head>
 <body>
 
-    <div class="card" id="mainCard">
-        <!-- Step 1: The Question -->
+    <div class="card">
+        <!-- Step 1: The Choice -->
         <div id="step1">
-            <div class="emoji">👨‍⚖️⚖️👩‍⚖️</div>
-            <h1>Official Settlement Hub</h1>
-            <p>We need to settle our latest disagreement once and for all. Who was actually 100% right?</p>
+            <div class="emoji">⚖️🎀</div>
+            <h1>Argument Settlement Unit</h1>
+            <p>Alright, let's settle this fair and square. Who was actually right in this argument?</p>
             
             <div class="btn-container">
-                <button class="btn-primary" onclick="chooseOutcome('gf')">Obviously Me 💅</button>
+                <button class="btn-primary" onclick="chooseOutcome('gf')">I Was Right! 💅</button>
                 <button class="btn-secondary" onclick="chooseOutcome('bf')">You Were Right 😇</button>
             </div>
         </div>
 
-        <!-- Step 2: Result screen -->
-        <div id="step2" class="result-box">
-            <div class="emoji" id="resultEmoji">🎉</div>
-            <h1 id="resultTitle">Verdict Delivered!</h1>
-            <p id="resultText">Text goes here...</p>
-            <div class="fine-print">* This decision is legally binding and non-negotiable. 📜</div>
+        <!-- Step 2: Result Screen -->
+        <div id="step2" style="display: none;">
+            <div class="emoji" id="resultEmoji">🎫</div>
+            <h1 id="resultTitle">Title</h1>
+            
+            <div class="pass-box">
+                <div class="pass-title" id="passTitle">OFFICIAL ARGUMENT PASS</div>
+                <p id="resultText" style="margin-bottom: 0;">Text goes here...</p>
+            </div>
+
+            <button class="redeem-btn" id="redeemBtn" onclick="redeemPass()">
+                Redeem Pass Now 🎁✨
+            </button>
+
+            <div class="fine-print">* Pass is 100% valid, non-refundable, and lasts forever. 📜</div>
         </div>
     </div>
 
     <script>
+        let currentPass = '';
+
         function chooseOutcome(winner) {
             document.getElementById('step1').style.display = 'none';
             document.getElementById('step2').style.display = 'block';
 
             const emoji = document.getElementById('resultEmoji');
             const title = document.getElementById('resultTitle');
+            const passTitle = document.getElementById('passTitle');
             const text = document.getElementById('resultText');
 
             if (winner === 'gf') {
+                // If she clicks SHE was right -> Gives her a redeemable Argument Pass!
                 emoji.innerText = '👑✨';
-                title.innerText = 'Case Closed: You Win!';
-                text.innerText = 'The supreme court has ruled in your favor! As compensation, you are hereby entitled to 1x free meal, unlimited hugs, and total control over the next movie night. 🍕🍿💖';
+                title.innerText = 'VICTORY IS YOURS!';
+                passTitle.innerText = '🎟️ OFFICIAL WINNER PASS';
+                text.innerText = 'You won this argument! This pass entitles you to 1x Free Favorite Meal, unlimited forehead kisses, and total control over our next date night!';
+                currentPass = 'I am redeeming my Official Winner Pass for a free meal and forehead kisses! 💖';
             } else {
-                emoji.innerText = '🚨🤖';
-                title.innerText = 'SYSTEM ERROR 404!';
-                text.innerText = 'Wait, you actually picked me?! That must be a glitch in the simulation! Since you were so generous, I hereby award you the trophy anyway! 🏆🥳💖';
+                // If she clicks YOU were right -> Sweet twist saying she is always right
+                emoji.innerText = '🥺💖';
+                title.innerText = 'Nice Try, But...';
+                passTitle.innerText = '📜 SUPREME COURT RULE #1';
+                text.innerText = 'Even if I was technically right... Article 1 of our relationship states that you are ALWAYS right, cutest, and smartest person here! Therefore, you still win!';
+                currentPass = 'I am redeeming my Supreme Court Pass because you said I am always right! 🥰';
             }
+        }
+
+        // Clicking Redeem sends a pre-typed text message to you!
+        function redeemPass() {
+            const message = encodeURIComponent(currentPass);
+            // Opens WhatsApp/SMS with the redemption message ready to send
+            window.location.href = `https://wa.me/?text=${message}`;
         }
     </script>
 </body>
